@@ -1,6 +1,6 @@
 /* Service Worker — 3.3% 환급·연말정산 놓친 돈 1분 체커 (같은 출처 정적 파일만 캐시, 외부 요청 없음) */
 'use strict';
-var VERSION = 'trc-pwa-20261219a';
+var VERSION = 'trc-pwa-20261219b';
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './og-image.png'];
 
 self.addEventListener('install', function (e) {

@@ -460,6 +460,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within {
 #scDiag .qtitle { margin-bottom: 4px; }
 #scDiag .qhelp { margin-bottom: 10px; }
 
+/* ---------- 익명 의견 폼 (2026-12-19) ---------- */
+.feedback { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 18px 2px 14px; text-align: center; }
+.feedback .btn-feedback { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line, #DDD); background: var(--panel, #FFF); color: var(--ink, #111); font: inherit; font-size: 13.5px; font-weight: 800; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.feedback .btn-feedback:active { transform: scale(.98); }
+.feedback-note { margin: 0; font-size: 11.5px; color: var(--muted, #8A8F9E); line-height: 1.55; }
+
 </style>
 <!--PU-HEAD-->
 <style id="pu-css">
@@ -998,6 +1004,10 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       </div>
     </section>
   </main>
+  <div class="feedback" id="feedbackBox">
+    <a class="btn-feedback" id="btnFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSeuqcsbj6mrXs5GCbXt4toWcKA2ofs1cTMN9hE2yswBHo91yA/viewform" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n-aria="feedback.aria"><span aria-hidden="true">💬</span><span data-i18n="feedback.btn">의견 보내기</span></a>
+    <p class="feedback-note" data-i18n="feedback.note">익명 Google 폼 · 로그인·이메일 수집 없음</p>
+  </div>
 </div>
 
 <div class="modal" id="modal" hidden>
@@ -1018,6 +1028,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 var I18N = {};
 /* 3.3% 환급·연말정산 놓친 돈 1분 체커 — 한국어 */
 I18N.ko = {
+  feedback: { btn: '의견 보내기', note: '익명 Google 폼 · 로그인·이메일 수집 없음', aria: '익명 Google 폼으로 의견 보내기(새 탭에서 열립니다)' },
   appName: '3.3% 환급·연말정산 놓친 돈 1분 체커',
   short: '환급·연말정산 체커',
   sub: '3.3%·감면·월세·장려금 숨은 돈 찾기',
@@ -1377,6 +1388,7 @@ I18N.ko = {
 
 /* 3.3% Refund & Year-End Tax Missed Money Checker — English */
 I18N.en = {
+  feedback: { btn: 'Send feedback', note: 'Anonymous Google Form · no login or email collected', aria: 'Send feedback through an anonymous Google Form (opens in a new tab)' },
   appName: '3.3% Refund & Year-End Tax Checker',
   short: 'Tax Refund Checker',
   sub: 'Find 3.3% withholding, credits, rent & EITC',
@@ -1736,6 +1748,7 @@ I18N.en = {
 
 /* 3.3% 還付・年末精算 取りこぼしチェック — 日本語 */
 I18N.ja = {
+  feedback: { btn: 'ご意見を送る', note: '匿名の Google フォーム · ログイン・メール収集なし', aria: '匿名の Google フォームでご意見を送る（新しいタブで開きます）' },
   appName: '3.3% 還付・年末精算 取りこぼしチェッカー',
   short: '還付・年末精算チェッカー',
   sub: '3.3%・減税・家賃・給付金の取りこぼし探し',
@@ -2095,6 +2108,7 @@ I18N.ja = {
 
 /* 3.3% 退税·年末结算 漏掉的钱 1分钟检查 — 简体中文 */
 I18N.zh = {
+  feedback: { btn: '发送意见', note: '匿名 Google 表单 · 不收集登录信息或邮箱', aria: '通过匿名 Google 表单发送意见（在新标签页打开）' },
   appName: '3.3% 退税·年末结算漏掉的钱检查',
   short: '退税·年末结算检查',
   sub: '3.3%·减免·月租·奖励金 找漏掉的钱',
@@ -5400,6 +5414,52 @@ window.PU_CFG={"app": "trc", "asOf": "2026-12-19", "sepia": true, "hide": [], "c
         zh: ['结果', '复制结果', '材料', '指南', '全部重置']
       }
     },
+    'used-trade-guard': {
+      mount: '#main', primary: ['#btnDiag'], copy: ['#btnCopy'], summary: ['#hero'], special: 'used-trade-guard',
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      fields: [
+        { w: ['평균시세', '시세', '시장가', 'averageprice', 'marketprice', 'average', 'market', '相場', '平均相場', '市価', '平均价', '市价', '均价'], sel: '#f_avg' },
+        { w: ['제시가', '판매가', '가격', '값', 'askingprice', 'asking', 'offer', 'price', '提示価格', '提示', '価格', '报价', '价格'], sel: '#f_offer' }
+      ],
+      syn: [
+        { w: ['진단', '감별', '위험도', 'diagnosis', 'diagnose', 'check', '診断', '鉴别', '诊断'], sel: '.tab[data-tab="diag"]' },
+        { w: ['수수료', '안전결제', '수수료계산', 'fees', 'fee', '手数料', '手续费'], sel: '.tab[data-tab="fee"]' },
+        { w: ['체크리스트', 'checklist', 'list', 'チェックリスト', '检查清单', '清单'], sel: '.tab[data-tab="check"]' },
+        { w: ['조회', '공식링크', '신고', '대응', 'links', 'official', 'report', '照会', '通報', 'リンク', '查询', '举报', '链接'], sel: '.tab[data-tab="links"]' }
+      ],
+      ex: {
+        ko: ['진단 실행', '수수료', '체크리스트', '조회', '시세 45만', '제시가 18만', '전체 초기화'],
+        en: ['run check', 'fees', 'checklist', 'links', 'market price 450000', 'asking price 180000', 'reset all'],
+        ja: ['診断を実行', '手数料', 'チェックリスト', '照会', '相場 45万', '提示価格 18万', '全リセット'],
+        zh: ['开始诊断', '手续费', '检查清单', '查询', '市价 45万', '报价 18万', '全部重置']
+      }
+    },
+    'char-counter': {
+      /* 글세 — 자체 인라인 음성 바(#btnDictate·#cmdIn 등)가 있어 공통 모듈은 UI를 만들지 않고,
+         아래 SPECIALS['char-counter']가 앱의 __CC_VOICE.run 으로 명령을 넘기는 어댑터만 둔다. */
+      mount: '#main', special: 'char-counter', nativeUi: true,
+      copy: ['#btnCopy', '#btnToneCopy', '#btnSumCopy', '#btnTableCopy'],
+      reset: { prefix: 'cc.' },
+      syn: [
+        { w: ['톤변환', '톤바꾸기', '톤', 'tone', 'トーン', '语气'], sel: '#qbTone' },
+        { w: ['3줄요약', '핵심요약', '요약', 'summary', '要約', '总结'], sel: '#qbSum' },
+        { w: ['목록으로', '글머리', 'bullets', '箇条書き', '转列表'], sel: '#qbList' },
+        { w: ['표로정리', '표만들기', 'table', '表に整理', '整理成表'], sel: '#qbTable' },
+        { w: ['찾기바꾸기', '찾기', 'find', '検索', '查找'], sel: '#qbFind' },
+        { w: ['상용구', 'phrases', '定型文', '常用语'], sel: '#qbPhr' },
+        { w: ['읽어주기', 'readaloud', '読み上げ', '朗读'], sel: '#qbTts' },
+        { w: ['한번에다듬기', '일괄다듬기', '전체다듬기', 'polishall', '一括添削', '一键润色'] },
+        { w: ['공백정리', '연속공백정리', 'extraspaces', '空白整理', '整理空格'], sel: '#btnSpaces' },
+        { w: ['빈줄정리', 'blanklines', '空行整理', '整理空行'], sel: '#btnBlanks' },
+        { w: ['일괄정리', '전체정리', 'tidy', '一括整理', '一键整理'] }
+      ],
+      ex: {
+        ko: ['한 번에 다듬기', '핵심 요약', '격식으로 바꿔', '읽어주기', '상용구 열기'],
+        en: ['polish all', 'key summary', 'make it formal', 'read aloud', 'quick phrases'],
+        ja: ['一括添削', '要約して', '正式にして', '読み上げ', '定型文'],
+        zh: ['一键润色', '总结一下', '改成正式语气', '朗读', '常用语']
+      }
+    },
     'board-games': {
       mode: 'fab', mount: 'body', special: 'board-games',
       settingsSel: ['#btnSettingsGame', '#btnSettingsHome'],
@@ -5762,6 +5822,7 @@ window.PU_CFG={"app": "trc", "asOf": "2026-12-19", "sepia": true, "hide": [], "c
   /* ---------- 확인 모달 ---------- */
   function askConfirm(act, body, kind) {
     state.modal = { act: act, body: body || '', kind: kind || 'reset' };
+    if (!modalEl) { toast(T('confirmTitle')); return; } /* 자체 UI 앱(nativeUi): 확인 모달이 없으면 실행하지 않는다 */
     fillModal();
     modalEl.hidden = false;
     try { $('vbNo').focus(); } catch (e) {}
@@ -6596,6 +6657,21 @@ window.PU_CFG={"app": "trc", "asOf": "2026-12-19", "sepia": true, "hide": [], "c
     }
     return false;
   }
+  /* --- 글세(char-counter): 앱 자체 음성 명령(__CC_VOICE.run)으로 넘긴다 --- */
+  SPECIALS['char-counter'] = function (raw, s, c) {
+    var CC = W.__CC_VOICE;
+    if (!CC || typeof CC.run !== 'function') return false;
+    try { return CC.run(raw) === true; } catch (e) { return false; }
+  };
+  /* --- 중고거래 30초 감별기: 어느 탭에서든 '진단 실행' → 진단 탭으로 이동 후 진단 버튼 실행 --- */
+  SPECIALS['used-trade-guard'] = function (raw, s, c) {
+    if (!matchAny(c, W_RUN)) return false;
+    var sc = $('scDiag');
+    if (sc && sc.hidden) { var tb = D.querySelector('.tab[data-tab="diag"]'); if (tb) click(tb); }
+    setTimeout(function () { var el = $('btnDiag'); if (el) click(el); }, 140);
+    toast(T('runDone'));
+    return true;
+  };
   SPECIALS.crownReset = function () {
     var prefix = APP === 'crownfall' ? 'cf.' : (APP === 'stack-omok' ? 'so.' : 'sl.');
     clearKeys(function (k) { return k.indexOf(prefix) === 0 && k !== prefix + 'lang' && k !== prefix + 'theme'; });
@@ -6717,6 +6793,18 @@ window.PU_CFG={"app": "trc", "asOf": "2026-12-19", "sepia": true, "hide": [], "c
     if (W.__VOICE_BOOTED) return;
     W.__VOICE_BOOTED = 1;
     MODE = (CFG.mode || A.mode || 'inline') === 'fab' ? 'fab' : 'inline';
+    if (A.nativeUi) {
+      /* 앱이 자체 음성 바를 이미 그린다(글세 등): 공통 UI를 만들지 않고 명령만 앱으로 넘긴다 */
+      state.lang = curLang();
+      state.theme = detectTheme();
+      voice.supported = !MINI && !!(W.SpeechRecognition || W.webkitSpeechRecognition);
+      W.__VOICE_API = {
+        run: function (raw, fromMic) { runVoiceCommand(raw, fromMic); },
+        open: function () {}, close: function () {}, supported: function () { return voice.supported; },
+        state: state, native: true
+      };
+      return;
+    }
     buildUI();
   }
   var MODE = 'inline';
