@@ -24,13 +24,14 @@
 7) 하단 "⚙️ 화면 설정"에서 테마(라이트·다크·세피아), 언어(한국어·English·日本語·中文),
    글자 크기, 화면 여백을 바꿀 수 있습니다.
 
-■ 다루는 5가지 (기준일 2026-12-19)
+■ 다루는 5가지 (기준일 2026-12-25)
 1) 3.3% 원천징수 종합소득세 환급 — 5년 경정청구·기한후 신고, 국세청 원클릭 환급(무료)
 2) 청년 중소기업 소득세 감면 — 90%·5년·연 200만원 한도 (2027년 지방 사업장 6~10년 확대)
 3) 월세 세액공제 — 총급여 8,000만원 이하 무주택 근로자, 연 1,000만원 한도 15~17%
    (2027년 지급분부터 한도 1,400만원·청년 17%)
 4) 근로·자녀장려금 — 최대 330만원 + 자녀 1명당 50~100만원
 5) 연말정산·경정청구 놓친 공제 — 의료비·교육비·연금저축·기부금·카드 등
+   (2027년 사용분 소득공제 개편: 대중교통 40% 폐지, 추가 한도 200/100만원 — 법률 제22152호)
 
 ■ 개인정보
 - 답변·체크리스트·결과는 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.
@@ -40,12 +41,14 @@
 - 브라우저나 기기를 초기화하면 저장 내용이 사라지므로, 중요한 기록은 꼭 JSON으로 백업하세요.
 
 ■ 알아 둘 점
-- 결과는 공개된 세법·기준(기준일 2026-12-19)을 바탕으로 한 참고용 추정이며,
+- 결과는 공개된 세법·기준(기준일 2026-12-25)을 바탕으로 한 참고용 추정이며,
   실제 세액과 환급·감면·장려금 여부는 국세청 홈택스·세무서 확정 신고 결과에 따릅니다.
 - 이 체커는 세무 자문이 아니며, 신청 전 국세청 홈택스·국세상담센터(126)에서 반드시 확인해야 합니다.
 - 2026-12-02 국회 본회의를 통과한 세법개정안(중소기업 취업자 소득세 감면 지방 우대·적용기한,
-  월세 세액공제 한도 1,400만원·청년 17%, 근로장려금 확대)은 공포·시행령에 따라 세부 내용이
-  달라질 수 있어 본문에 "국회 통과" 사실과 적용 시기를 함께 표시했습니다.
+  월세 세액공제 한도 1,400만원·청년 17%, 근로장려금 확대)과 2026-12-22 공포된 법률 제22152호
+  (조세특례제한법 제126조의2 개정: 2027년 사용분부터 대중교통 40% 소득공제 폐지,
+  추가 공제 한도 300/200만원 → 200/100만원, 문화체육 30% 총급여 제한 폐지)는 시행령에 따라
+  세부 내용이 달라질 수 있어 본문에 근거와 적용 시기를 함께 표시했습니다.
 
 ■ 직접 열기
 - 이 폴더를 정적 호스팅(GitHub Pages 등)에 올리면 그대로 동작합니다.
@@ -62,7 +65,7 @@ English
   rent tax credit (15–17%, ₩10M cap for 2026), EITC & child tax credit, and missed year-end
   deductions.
 - Everything is computed on your device. No server, no accounts, no tracking, no external requests.
-- Reference estimates only (as of Dec 19, 2026); confirm officially with NTS Hometax or the NTS
+- Reference estimates only (as of Dec 25, 2026); confirm officially with NTS Hometax or the NTS
   call center 126 before applying. Not tax advice.
 - Works offline once installed. Four languages (ko/en/ja/zh), light/dark/sepia themes, voice
   commands via the browser's built-in speech recognition with keyboard fallback.
