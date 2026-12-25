@@ -254,6 +254,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within {
 .ht-label { margin: 0 0 2px; font-size: 12.5px; font-weight: 800; color: var(--accent); }
 .ht-num { margin: 0 0 4px; font-family: var(--f-num); font-size: clamp(28px, 8vw, 38px); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; color: var(--ink); }
 .ht-note { margin: 0 0 12px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.est-warn { margin: 8px 0 10px; padding: 8px 10px; background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 10px; color: var(--ink); font-size: 12.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
 .ht-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; }
 .stat span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
@@ -935,6 +936,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
         <div class="hero-total">
           <p class="ht-label" data-i18n="res.totalLabel"></p>
           <p class="ht-num" id="totalNum"></p>
+          <p class="est-warn" role="note" data-i18n="res.estWarn"></p>
           <p class="ht-note" id="totalNote" data-i18n="res.totalNote"></p>
           <div class="ht-stats">
             <div class="stat"><span data-i18n="res.candLabel"></span><b id="candNum"></b></div>
@@ -1140,6 +1142,7 @@ I18N.ko = {
     emptyBtn: '1분 진단 시작',
     totalLabel: '돌려받을 수 있는 최대 금액 (추정)',
     totalNote: '항목별 최대 금액을 단순 합산한 값이라 실제 환급액과 다를 수 있어요.',
+    estWarn: '⚠️ 참고용 추정입니다. 실제 금액·자격과 다를 수 있으니 신청·계약 전 공식 기관에서 꼭 최종 확인하세요.',
     totalZero: '지금 입력으로는 크게 돌려받을 항목이 보이지 않아요.',
     candLabel: '확인할 항목',
     candUnit: '개',
@@ -1510,6 +1513,7 @@ I18N.en = {
     emptyBtn: 'Start the 1-minute check',
     totalLabel: 'Maximum you may be owed (estimate)',
     totalNote: 'This simply adds up each item’s maximum, so the actual refund may differ.',
+    estWarn: '⚠️ Estimate only. Actual amounts and eligibility may differ — always verify with the official agency first.',
     totalZero: 'With these answers, nothing big stands out to claim right now.',
     candLabel: 'Items to check',
     candUnit: '',
@@ -1880,6 +1884,7 @@ I18N.ja = {
     emptyBtn: '1分診断を始める',
     totalLabel: '戻ってくる可能性のある最大金額（推計）',
     totalNote: '項目ごとの最大額を単純合計した値なので、実際の還付額とは異なる場合があります。',
+    estWarn: '⚠️ 参考用の試算です。実際の金額と異なるため、申請・契約前に公式機関でご確認ください。',
     totalZero: '今の入力では大きく戻ってくる項目は見当たりません。',
     candLabel: '確認する項目',
     candUnit: '件',
@@ -2250,6 +2255,7 @@ I18N.zh = {
     emptyBtn: '开始1分钟诊断',
     totalLabel: '可能退回的最高金额（估算）',
     totalNote: '这是把每项最高金额简单相加的值，实际退税可能不同。',
+    estWarn: '⚠️ 仅供参考估算。实际金额与资格可能不同，申请或签约前请务必向官方机构最终核实。',
     totalZero: '按现在的回答，看不出有很大一笔可退的项目。',
     candLabel: '要查的项目',
     candUnit: '个',
@@ -5611,6 +5617,23 @@ window.PU_CFG={"app": "trc", "asOf": "2026-12-25", "sepia": true, "hide": [], "c
         en: ['car insurance', 'checklist', 'reference', 'premium 40000', 'non-covered 1.2 million', 'reset all'],
         ja: ['自動車', 'チェックリスト', '基準', '保険料 40000', '非給付 120万', '全リセット'],
         zh: ['车险', '清单', '标准', '保费 40000', '自费 120万', '全部重置']
+      }
+    },
+    'subscription-leak-guard': {
+      mount: '#main', copy: ['#btnCopy', '#btnCopySave'],
+      search: { input: '#subSearch', btn: null },
+      reset: { steps: ['#btnReset', '#cfYes'] },
+      syn: [
+        { w: ['내구독', '구독목록', '누수진단', '구독진단', 'mysubs', 'subscriptions', 'diag', 'サブスク一覧', '契約中', '我的订阅', '订阅清单'], sel: '.tab[data-tab="diag"]' },
+        { w: ['절약', '로테이션', '돌려보기', '절약시뮬', '시뮬레이터', 'save', 'rotation', 'savings', 'simulator', '節約', 'ローテーション', '节省', '轮换'], sel: '.tab[data-tab="save"]' },
+        { w: ['해지', '해지방어', '체크리스트', '캘린더', 'cancel', 'cancellation', 'checklist', 'calendar', '解約', '取消', '退订'], sel: '.tab[data-tab="cancel"]' },
+        { w: ['기준', '안내', '공식링크', 'guide', 'basis', 'reference', '基準', '指南', '基准'], sel: '.tab[data-tab="guide"]' }
+      ],
+      ex: {
+        ko: ['절약', '해지', '기준', '넷플릭스 검색', '구독 추가', '전체 초기화'],
+        en: ['save', 'cancel', 'reference', 'search netflix', 'add subscription', 'reset all'],
+        ja: ['節約', '解約', '基準', 'Netflix 検索', 'サブスク追加', '全リセット'],
+        zh: ['节省', '退订', '基准', '搜索 netflix', '添加订阅', '全部重置']
       }
     },
     'policy-2027-checkmap': {
